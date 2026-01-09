@@ -1,0 +1,128 @@
+========================================
+AFTER PYTHON IS INSTALLED - RUN THESE COMMANDS
+========================================
+
+Step 1: Verify Python Installation
+-----------------------------------
+python --version
+pip --version
+
+Both should show version numbers without errors.
+
+
+Step 2: Navigate to Project Directory
+--------------------------------------
+cd "D:\Task\Heaven Designs"
+
+
+Step 3: Create Virtual Environment (Recommended)
+-------------------------------------------------
+python -m venv venv
+
+Then activate it:
+.\venv\Scripts\Activate.ps1
+
+If you get "Execution Policy" error, run this first:
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+
+You should see (venv) at the start of your prompt when activated.
+
+
+Step 4: Install Dependencies
+-----------------------------
+pip install -r requirements.txt
+
+Or if Python is not in PATH but you found it:
+& "C:\Path\To\Python\python.exe" -m pip install -r requirements.txt
+
+
+Step 5: Create .env File
+-------------------------
+Create a file named ".env" in the project root with this content:
+
+For SQLite (Quick Start - No PostgreSQL needed):
+------------------------------------------------
+DATABASE_URL=sqlite:///./issue_tracker.db
+SECRET_KEY=dev-secret-key-12345
+DEBUG=True
+
+For PostgreSQL (Production):
+-----------------------------
+DATABASE_URL=postgresql://username:password@localhost:5432/issue_tracker
+SECRET_KEY=your-secret-key-here-change-in-production
+DEBUG=True
+
+
+Step 6: Run Database Migrations
+--------------------------------
+alembic upgrade head
+
+This will create all the database tables.
+
+
+Step 7: Start the Server
+-------------------------
+uvicorn app.main:app --reload
+
+Or:
+python -m uvicorn app.main:app --reload
+
+
+Step 8: Open in Browser
+------------------------
+Open your browser and go to:
+http://localhost:8000/docs
+
+This will show the interactive API documentation (Swagger UI).
+
+
+Step 9: (Optional) Run Tests
+-----------------------------
+Open a NEW PowerShell window, navigate to project, activate venv, then:
+pytest
+
+Or with coverage:
+pytest --cov=app --cov-report=html
+
+
+========================================
+TROUBLESHOOTING
+========================================
+
+If "python not found" after installation:
+- Restart PowerShell completely (close and reopen)
+- Verify Python is installed: where.exe python
+- Check PATH environment variable includes Python
+
+If "pip not found":
+python -m ensurepip --upgrade
+
+If "Execution Policy" error:
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+
+If "ModuleNotFoundError" when running server:
+- Make sure virtual environment is activated (see (venv) in prompt)
+- Reinstall dependencies: pip install -r requirements.txt
+
+If database connection error:
+- Check .env file exists and DATABASE_URL is correct
+- For PostgreSQL: Make sure PostgreSQL service is running
+- For SQLite: Check file permissions
+
+If migration errors:
+- Check DATABASE_URL in .env file
+- For SQLite: Database file will be created automatically
+- For PostgreSQL: Create database first: CREATE DATABASE issue_tracker;
+
+========================================
+QUICK COMMAND REFERENCE
+========================================
+
+Activate venv:        .\venv\Scripts\Activate.ps1
+Install deps:         pip install -r requirements.txt
+Run migrations:       alembic upgrade head
+Start server:         uvicorn app.main:app --reload
+Run tests:            pytest
+Deactivate venv:      deactivate
+
+========================================
